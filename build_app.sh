@@ -10,12 +10,14 @@ mkdir -p "$APP_DIR/Contents/MacOS"
 mkdir -p "$APP_DIR/Contents/Resources/shaosiyuan"
 mkdir -p "$APP_DIR/Contents/Resources/texas"
 mkdir -p "$APP_DIR/Contents/Resources/lappland"
+mkdir -p "$APP_DIR/Contents/Resources/peashooter"
 mkdir -p "$APP_DIR/Contents/Resources/zh-Hans.lproj"
 mkdir -p "$APP_DIR/Contents/Resources/zh_CN.lproj"
 
 cp "$ROOT/Assets/shaosiyuan/"*.png "$APP_DIR/Contents/Resources/shaosiyuan/"
 cp "$ROOT/Assets/texas/"*.png "$APP_DIR/Contents/Resources/texas/"
 cp "$ROOT/Assets/lappland/"*.png "$APP_DIR/Contents/Resources/lappland/"
+cp "$ROOT/Assets/peashooter/"*.png "$APP_DIR/Contents/Resources/peashooter/"
 cp "$ROOT/Assets/shaosiyuan/"*.png "$APP_DIR/Contents/Resources/"
 
 cat > "$APP_DIR/Contents/Resources/zh-Hans.lproj/InfoPlist.strings" <<'STR'

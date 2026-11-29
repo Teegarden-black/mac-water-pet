@@ -88,6 +88,20 @@ let BUILTIN_PROFILES: [CharacterProfile] = [
             ["太棒了！今天的饮水挑战完美拿下，干杯✨", "满分！明天也要继续陪我玩这场喝水游戏哦！"]
         ],
         reminderQuote: "🔔 拉普兰德凑近提醒：哈！再不喝水的话，我可要替你喝光咯！"
+    ),
+    CharacterProfile(
+        id: "peashooter",
+        name: "豌豆射手",
+        subtitle: "植物大战僵尸 · 进化链",
+        icon: "🌱",
+        stageLabels: ["0% 微蔫豌豆", "40% 寒冰射手", "80% 双重射手", "100% 三线射手"],
+        stageQuotes: [
+            ["噗……叶子都快晒干啦，快浇杯水救救小豌豆💧", "没水连一颗豌豆都吐不出来咯，先喝口水吧！"],
+            ["哇凉飕飕❄️！进化成「寒冰射手」，瞬间清醒！", "冰晶凝结完毕～多喝水才能保持透心凉战斗力！"],
+            ["啵啵！水分充足长出两个头，「双重射手」前后戒备🌿", "双倍水分，双倍火力！僵尸和口渴都别想靠近！"],
+            ["芜湖！「三线射手」满水合体，三路火力全开✨", "今日浇水大丰收！三个小脑袋一起为你欢呼🎉"]
+        ],
+        reminderQuote: "🌱 一大波口渴正在接近！快喝杯水给豌豆射手补充能量吧！"
     )
 ]
 
@@ -373,9 +387,11 @@ final class HydrationStore: ObservableObject {
         previewStageOverride = nil
 
         if rotateCharactersOnDrink {
-            let ipCycle = ["shaosiyuan", "texas", "lappland"]
+            let ipCycle = ["shaosiyuan", "texas", "lappland", "peashooter"]
             if let curIdx = ipCycle.firstIndex(of: selectedCharacterID) {
                 selectedCharacterID = ipCycle[(curIdx + 1) % ipCycle.count]
+            } else {
+                selectedCharacterID = ipCycle[0]
             }
         }
 
@@ -1082,11 +1098,11 @@ struct ControlPanelPopoverView: View {
                         .font(.system(size: 11, weight: .medium))
                         .foregroundColor(.secondary)
                     Spacer()
-                    Toggle("喝水自动轮换三人", isOn: $store.rotateCharactersOnDrink)
+                    Toggle("喝水自动轮换角色", isOn: $store.rotateCharactersOnDrink)
                         .toggleStyle(.checkbox)
                         .font(.system(size: 10.5))
                 }
-                HStack(spacing: 6) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 6)], spacing: 6) {
                     ForEach(BUILTIN_PROFILES) { prof in
                         let selected = store.selectedCharacterID == prof.id
                         Button(action: {
@@ -1097,8 +1113,10 @@ struct ControlPanelPopoverView: View {
                                 Text(prof.icon)
                                 Text(prof.name)
                                     .font(.system(size: 11.5, weight: selected ? .bold : .regular))
+                                    .lineLimit(1)
                             }
-                            .padding(.horizontal, 8)
+                            .frame(maxWidth: .infinity)
+                            .padding(.horizontal, 6)
                             .padding(.vertical, 5)
                             .background(
                                 RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -1309,7 +1327,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         popover = NSPopover()
         popover.behavior = .transient
         popover.animates = true
-        popover.contentSize = NSSize(width: 326, height: 380)
+        popover.contentSize = NSSize(width: 338, height: 416)
         popover.contentViewController = NSHostingController(rootView: ControlPanelPopoverView(store: store))
     }
 
@@ -1390,7 +1408,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(NSMenuItem(title: "🌸 切换：少司缘（王者荣耀）", action: #selector(menuPickShaoSiyuan), keyEquivalent: "1"))
         menu.addItem(NSMenuItem(title: "🐺 切换：德克萨斯（明日方舟）", action: #selector(menuPickTexas), keyEquivalent: "2"))
         menu.addItem(NSMenuItem(title: "⚔️ 切换：拉普兰德（明日方舟）", action: #selector(menuPickLappland), keyEquivalent: "3"))
-        menu.addItem(NSMenuItem(title: "🌻 切换：向日葵盆栽", action: #selector(menuPickSunflower), keyEquivalent: "4"))
+        menu.addItem(NSMenuItem(title: "🌱 切换：豌豆射手（植物大战僵尸）", action: #selector(menuPickPeashooter), keyEquivalent: "4"))
+        menu.addItem(NSMenuItem(title: "🌻 切换：向日葵盆栽", action: #selector(menuPickSunflower), keyEquivalent: "5"))
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "⚙️ 打开小宠设置面板", action: #selector(menuOpenSettings), keyEquivalent: ","))
         menu.addItem(NSMenuItem(title: "📍 召唤小宠回到屏幕右下角", action: #selector(menuResetPosition), keyEquivalent: ""))
@@ -1413,6 +1432,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func menuPickShaoSiyuan() { store.selectedCharacterID = "shaosiyuan"; store.speak(store.randomQuoteForCurrentStage(), isReminder: false, duration: 3.5) }
     @objc private func menuPickTexas() { store.selectedCharacterID = "texas"; store.speak(store.randomQuoteForCurrentStage(), isReminder: false, duration: 3.5) }
     @objc private func menuPickLappland() { store.selectedCharacterID = "lappland"; store.speak(store.randomQuoteForCurrentStage(), isReminder: false, duration: 3.5) }
+    @objc private func menuPickPeashooter() { store.selectedCharacterID = "peashooter"; store.speak(store.randomQuoteForCurrentStage(), isReminder: false, duration: 3.5) }
     @objc private func menuPickSunflower() { store.selectedCharacterID = "sunflower"; store.speak(store.randomQuoteForCurrentStage(), isReminder: false, duration: 3.5) }
     @objc private func menuOpenSettings() {
         petWindow.orderFrontRegardless()
