@@ -102,6 +102,20 @@ let BUILTIN_PROFILES: [CharacterProfile] = [
             ["芜湖！「三线射手」满水合体，三路火力全开✨", "今日浇水大丰收！三个小脑袋一起为你欢呼🎉"]
         ],
         reminderQuote: "🌱 一大波口渴正在接近！快喝杯水给豌豆射手补充能量吧！"
+    ),
+    CharacterProfile(
+        id: "cattail",
+        name: "猫尾草",
+        subtitle: "植物大战僵尸 · 睡莲香蒲",
+        icon: "🐱",
+        stageLabels: ["0% 趴睡幼喵", "40% 经典香蒲", "80% 电击进阶", "100% 莲花觉醒"],
+        stageQuotes: [
+            ["呜……睡莲底下的池水都要干啦，快浇杯水救喵💧", "没水浮不起来咯，香蒲小尾巴都耷拉啦……"],
+            ["汪汪！（没错我汪汪叫～）池水清凉，精神百倍🐾", "睡莲叶上露珠满满，全屏追踪口渴目标！"],
+            ["滋滋⚡！升级「电击针刺」装扮，补水电力全开！", "护目镜就位！再喝两口就能触发能量豆大招啦～"],
+            ["喵呜✨！满水盛开粉荷花，水晶激光尾火力全开👑", "今日浇水大圆满！戴上小皇冠为你欢呼🎉"]
+        ],
+        reminderQuote: "🐱 猫尾草摇了摇香蒲尾巴：汪汪！池塘水位下降，快喝杯水补充水分吧！"
     )
 ]
 
@@ -387,7 +401,7 @@ final class HydrationStore: ObservableObject {
         previewStageOverride = nil
 
         if rotateCharactersOnDrink {
-            let ipCycle = ["shaosiyuan", "texas", "lappland", "peashooter"]
+            let ipCycle = ["shaosiyuan", "texas", "lappland", "peashooter", "cattail"]
             if let curIdx = ipCycle.firstIndex(of: selectedCharacterID) {
                 selectedCharacterID = ipCycle[(curIdx + 1) % ipCycle.count]
             } else {
@@ -1409,7 +1423,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(NSMenuItem(title: "🐺 切换：德克萨斯（明日方舟）", action: #selector(menuPickTexas), keyEquivalent: "2"))
         menu.addItem(NSMenuItem(title: "⚔️ 切换：拉普兰德（明日方舟）", action: #selector(menuPickLappland), keyEquivalent: "3"))
         menu.addItem(NSMenuItem(title: "🌱 切换：豌豆射手（植物大战僵尸）", action: #selector(menuPickPeashooter), keyEquivalent: "4"))
-        menu.addItem(NSMenuItem(title: "🌻 切换：向日葵盆栽", action: #selector(menuPickSunflower), keyEquivalent: "5"))
+        menu.addItem(NSMenuItem(title: "🐱 切换：猫尾草（植物大战僵尸）", action: #selector(menuPickCattail), keyEquivalent: "5"))
+        menu.addItem(NSMenuItem(title: "🌻 切换：向日葵盆栽", action: #selector(menuPickSunflower), keyEquivalent: "6"))
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "⚙️ 打开小宠设置面板", action: #selector(menuOpenSettings), keyEquivalent: ","))
         menu.addItem(NSMenuItem(title: "📍 召唤小宠回到屏幕右下角", action: #selector(menuResetPosition), keyEquivalent: ""))
@@ -1433,6 +1448,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func menuPickTexas() { store.selectedCharacterID = "texas"; store.speak(store.randomQuoteForCurrentStage(), isReminder: false, duration: 3.5) }
     @objc private func menuPickLappland() { store.selectedCharacterID = "lappland"; store.speak(store.randomQuoteForCurrentStage(), isReminder: false, duration: 3.5) }
     @objc private func menuPickPeashooter() { store.selectedCharacterID = "peashooter"; store.speak(store.randomQuoteForCurrentStage(), isReminder: false, duration: 3.5) }
+    @objc private func menuPickCattail() { store.selectedCharacterID = "cattail"; store.speak(store.randomQuoteForCurrentStage(), isReminder: false, duration: 3.5) }
     @objc private func menuPickSunflower() { store.selectedCharacterID = "sunflower"; store.speak(store.randomQuoteForCurrentStage(), isReminder: false, duration: 3.5) }
     @objc private func menuOpenSettings() {
         petWindow.orderFrontRegardless()
